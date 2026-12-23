@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Grandpa!</title>
+<meta name="claude:search" content="A funny-scary 3D escape game played in first person. You are in a dark old house with 2 floors and 8 rooms, and Grandpa is after you. He is slower than you, but he can corner you, and in his raging mood he is nearly as fast as you. Search the furniture for 3 keys, unlock the front door, and put down your can of Irn-Bru to stun him for 5 seconds. Keyboard and mouse or touch. A hide and chase horror comedy, like Granny.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;700&family=Shrikhand&display=swap">
+<style>
+:root{color-scheme:dark;--orange:#ff7a12;--blue:#12337f;--night:#0a1220;--cream:#fff3dc;--red:#8d1b22}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:var(--night);color:var(--cream);font:500 17px/1.4 Gabarito,"Trebuchet MS",sans-serif;touch-action:none;user-select:none;-webkit-user-select:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:none}
+h1,h2{font-family:Shrikhand,"Cooper Black",Georgia,serif;font-weight:400;line-height:1;margin:0}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--cream);outline-offset:3px}
+
+#title{position:fixed;inset:0;overflow:auto;touch-action:pan-y;display:flex;flex-direction:column;justify-content:space-between;gap:14px;padding:clamp(20px,5vh,52px) clamp(18px,5vw,64px);background:linear-gradient(90deg,rgba(6,10,20,.82),rgba(6,10,20,0) 62%)}
+#title h1{font-size:clamp(58px,11vw,124px);color:var(--orange);text-shadow:0 .045em 0 var(--blue);margin-top:.16em;transform:rotate(-3deg);transform-origin:left}
+#title p{margin:14px 0 0;max-width:30ch;font-size:clamp(17px,2vw,20px);text-shadow:0 1px 6px #000}
+#title>div{flex:none}
+#start,#load{width:min(400px,100%)}
+fieldset{border:0;margin:0 0 14px;padding:0;display:flex;gap:6px}
+legend{padding:0 0 6px;font-weight:700}
+fieldset label{flex:1;position:relative;cursor:pointer}
+fieldset input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+fieldset span{display:grid;place-items:center;height:46px;border-radius:10px;background:rgba(255,243,220,.14);font-weight:700}
+fieldset input:checked+span{background:var(--cream);color:var(--night)}
+fieldset input:disabled+span{color:rgba(255,243,220,.62);background:rgba(255,243,220,.07);cursor:default}#m4+span{display:flex;align-items:center;justify-content:center;gap:4px}#m4:enabled+span svg{display:none}#moods span{font-size:16px}
+.done span::after{content:"\2713";position:absolute;right:6px;top:2px;font-size:13px;line-height:1.2;color:#7fe08a}.done input:checked+span::after{color:#1c7a35}
+#title #lock{margin:-4px 0 12px;font-size:15px;line-height:1.3;max-width:none}
+fieldset:disabled{opacity:.4}fieldset:disabled *{cursor:default}#special span{font-size:16px;line-height:1.1;text-align:center}
+fieldset input:focus-visible+span{outline:3px solid var(--cream);outline-offset:3px}
+.go{display:block;width:100%;min-height:58px;border-radius:14px;background:var(--orange);color:#1b0c00;font-weight:700;font-size:22px;box-shadow:0 5px 0 #a34600}
+.go:active{transform:translateY(4px);box-shadow:0 1px 0 #a34600}
+#bests{min-height:1.4em;margin:12px 0 0!important}
+#load b{display:block;margin-bottom:8px}
+#load i{display:block;height:10px;border-radius:5px;background:rgba(255,243,220,.2);overflow:hidden}
+#bar{display:block;height:100%;background:var(--orange);transform-origin:left;transform:scaleX(0)}
+#how{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:16px 0 0;font-size:16px;text-shadow:0 1px 5px #000}
+#how dt{font-weight:700}#how dd{margin:0}
+.touch .kb,body:not(.touch) .tc{display:none}
+
+#gloom{display:none;position:fixed;inset:0;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 40%,rgba(0,0,0,.85) 108%)}
+#gloom::after{content:"";position:absolute;inset:-160px;opacity:.1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .7 0 0 0 0 .7 0 0 0 0 .66 4 0 0 0 -2.2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .7s steps(1) infinite}
+@keyframes grain{0%{transform:translate(0,0)}14%{transform:translate(-70px,40px)}28%{transform:translate(50px,-90px)}42%{transform:translate(-30px,-60px)}57%{transform:translate(90px,70px)}71%{transform:translate(-100px,-20px)}85%{transform:translate(30px,100px)}}
+.night #gloom{display:block}.night #c{filter:saturate(.72) contrast(1.12)}
+.night #title h1{color:#c3131a;text-shadow:0 .045em 0 #1b0204,0 0 .5em rgba(195,19,26,.5)}.night .go{background:#a5141a;color:#fff3dc;box-shadow:0 5px 0 #4a0508}
+#hud{position:fixed;inset:0;pointer-events:none}
+#dread{position:absolute;inset:0;opacity:0;background:radial-gradient(ellipse at center,rgba(120,0,0,0) 45%,rgba(120,8,8,.75) 115%)}
+#keys{position:absolute;left:16px;top:14px;display:flex;gap:4px;filter:drop-shadow(0 1px 3px #000)}
+#keys svg{width:26px;height:43px}
+#clock{position:absolute;left:16px;top:64px;font-weight:700;font-size:14px;line-height:1.45;font-variant-numeric:tabular-nums;text-shadow:0 1px 5px #000,0 0 2px #000}#clock b{display:block;font-size:26px;line-height:1.1}#clock span{display:block}#splits{list-style:none;margin:2px 0 0;padding:0}#splits li{white-space:pre}#splits em{font-style:normal}#splits .up{color:#7fe08a}#splits .down{color:#ffb089}
+#btns{position:absolute;right:14px;top:14px;display:flex;gap:8px;pointer-events:auto}
+.ico{width:46px;height:46px;border-radius:12px;background:rgba(10,18,32,.72);display:grid;place-items:center}
+.ico svg{width:24px;height:24px}.mute .x{display:none}.mute.off .x{display:block}.mute.off .w{display:none}
+#toast{position:absolute;top:18px;left:0;right:0;text-align:center;font:400 clamp(22px,4vw,30px)/1.1 Shrikhand,"Cooper Black",serif;text-shadow:0 2px 8px #000;opacity:0;transition:opacity .4s}
+#toast.on,#note.on{opacity:1}
+#stun{position:absolute;top:66px;left:50%;transform:translateX(-50%);width:min(280px,64vw);text-align:center;font-weight:700;text-shadow:0 1px 5px #000}
+#stun i{display:block;height:14px;margin-top:5px;border-radius:7px;background:rgba(10,18,32,.8);border:2px solid var(--cream);overflow:hidden}
+#stunbar{display:block;height:100%;background:var(--orange);transform-origin:left}
+#dot,#ring{position:absolute;left:50%;top:50%;border-radius:50%;transform:translate(-50%,-50%)}
+#dot{width:6px;height:6px;background:rgba(255,243,220,.75);box-shadow:0 0 3px #000;transition:width .12s,height .12s}
+#dot.on{width:12px;height:12px;background:var(--orange)}
+#ring{width:52px;height:52px;background:conic-gradient(var(--orange) calc(var(--p,0)*360deg),transparent 0);-webkit-mask:radial-gradient(circle,transparent 19px,#000 20px);mask:radial-gradient(circle,transparent 19px,#000 20px)}
+#prompt{position:absolute;left:50%;top:calc(50% + 40px);transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);padding:6px 14px;border-radius:10px;background:rgba(10,18,32,.8);font-weight:700;text-align:center;opacity:0}
+#prompt.on{opacity:1}#prompt.no{font-weight:500}
+#low{position:absolute;left:0;right:0;bottom:clamp(20px,6vh,52px);display:grid;justify-items:center;gap:8px;padding:0 16px}
+#note{padding:7px 16px;border-radius:10px;background:var(--cream);color:var(--night);font-weight:700;text-align:center;max-width:min(560px,100%);opacity:0;transition:opacity .25s}
+#cap{padding:5px 14px;border-radius:10px;background:rgba(0,0,0,.74);text-align:center;font-size:18px}
+#cap b{color:#ffa65c}
+#cancount{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:8px;font-weight:700;opacity:.55;text-shadow:0 1px 5px #000}
+#cancount.on{opacity:1}
+kbd{font:700 15px/1 Gabarito,sans-serif;display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 8px;border-radius:7px;background:var(--cream);color:var(--night);text-shadow:none}
+.touch #cancount{display:none}
+#honey,#snips{position:absolute;right:14px;top:70px;display:flex;align-items:center;gap:7px;padding:5px 12px 5px 9px;border-radius:12px;background:var(--cream);color:var(--night);font-weight:700}#honey[hidden],#snips[hidden]{display:none}
+#hud.fly>:not(#clock):not(#low){display:none}
+#pads{display:none;pointer-events:auto}
+.touch #pads{display:block}
+#pads button{position:absolute;border-radius:50%;font-weight:700;display:grid;place-items:center;line-height:1.1;text-align:center;background:rgba(10,18,32,.7);border:3px solid rgba(255,243,220,.55)}
+#useb{right:18px;bottom:26px;width:96px;height:96px;font-size:20px}#useb.ready{background:var(--cream);color:var(--night)}
+#canb{right:124px;bottom:22px;width:78px;height:78px;font-size:15px;background:var(--orange)!important;color:#1b0c00}
+.touch #low{bottom:138px}
+#stick{position:fixed;width:112px;height:112px;margin:-56px 0 0 -56px;border-radius:50%;background:rgba(255,243,220,.12);border:3px solid rgba(255,243,220,.4);display:none;pointer-events:none}
+#stick i{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:var(--cream)}
+#fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none}
+#fade.blink{opacity:1}#fade.out{opacity:1;transition:opacity .12s}
+
+.sheet{position:fixed;inset:0;display:grid;place-items:center;padding:16px;overflow:auto;touch-action:auto}
+#pause{background:rgba(6,10,20,.72)}
+.card{width:min(420px,100%);padding:28px 26px 26px;border-radius:20px;background:var(--red);text-align:center}
+.won .card{background:var(--blue)}#pause .card{background:#16294f}
+.sheet.won{align-items:end}@media(min-width:760px){.sheet.won{place-items:center start;padding-left:6vw}}
+.card h2{font-size:clamp(36px,8vw,50px);text-wrap:balance}
+.card p{margin:12px auto 22px;max-width:34ch;font-size:18px}
+.card label{display:grid;gap:8px;margin:18px 0 22px;font-weight:700}
+@media(max-height:460px){.card{padding:14px 24px 16px}.card h2{font-size:34px}.card label{margin:8px 0 12px}.card .credit{margin:10px auto 0!important;max-width:none}}
+input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--orange)}
+.alt{display:block;width:100%;min-height:48px;margin-top:14px;border-radius:12px;background:rgba(255,243,220,.16);font-weight:700;font-size:18px}
+@media(max-width:600px){#honey,#snips{right:auto;left:14px;top:156px}#title{background:linear-gradient(180deg,rgba(6,10,20,.8),rgba(6,10,20,0) 38%,rgba(6,10,20,0) 48%,rgba(6,10,20,.92) 74%)}#toast{top:66px}#stun{top:106px}#clock{left:50%;top:14px;transform:translateX(-50%);text-align:center;font-size:12px}#clock b{font-size:22px}#splits li:not(:last-child),#clock:has(li) span{display:none}#cap{font-size:16px}#how{margin-top:12px}}
+@media(max-height:560px){#title h1{font-size:56px}#title p{margin-top:8px}#how{display:none}#bests{display:none}.touch #low{bottom:20px;padding:0 220px 0 150px}}
+@media(max-height:480px){#title{padding-top:12px;padding-bottom:12px;gap:8px}#title h1{font-size:46px}#title p{font-size:16px;margin-top:6px;max-width:44ch}legend{padding-bottom:3px}fieldset{margin-bottom:8px}fieldset span{height:36px}.go{min-height:42px}#title h1{font-size:38px}#title #lock{margin:-3px 0 6px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="-1" aria-label="The house, seen through your eyes"></canvas>
+
+<div id="gloom"></div>
+
+<main id="title">
+  <div>
+    <h1>Grandpa!</h1>
+    <p>Grandpa wants to kill you. <span id="pace">He&rsquo;s slow, but he can corner you.</span> Find 3 keys and get out of the house.</p>
+  </div>
+  <div>
+    <div id="load" role="status"><b>Turning the lamps on</b><i><span id="bar"></span></i></div>
+    <div id="start" hidden>
+      <fieldset id="moods"><legend>How is Grandpa today?</legend>
+        <label><input type="radio" name="mode" id="m1" value="sleepy"><span>Sleepy</span></label>
+        <label><input type="radio" name="mode" id="m2" value="grumpy" checked><span>Grumpy</span></label>
+        <label><input type="radio" name="mode" id="m3" value="raging"><span>Raging</span></label>
+        <label><input type="radio" name="mode" id="m4" value="veteran" disabled aria-describedby="lock"><span><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M7 10V8a5 5 0 0 1 10 0v2" fill="none" stroke="currentColor" stroke-width="2.6"/><rect x="4" y="10" width="16" height="11" rx="2.5" fill="currentColor"/></svg>Veteran</span></label>
+      </fieldset>
+      <fieldset id="special"><legend>Special settings</legend>
+        <label><input type="checkbox" id="oly"><span>Olympic runner</span></label>
+        <label><input type="checkbox" id="night"><span>Nightmare</span></label>
+        <label><input type="checkbox" id="crash"><span>Crashout</span></label>
+      </fieldset>
+      <p id="lock"></p>
+      <button class="go" id="play">Play</button>
+      <dl id="how">
+        <dt class="kb">WASD</dt><dd class="kb">Run, and look with the mouse</dd>
+        <dt class="kb">Hold E</dt><dd class="kb">Search, unlock, pick up, hide</dd>
+        <dt class="kb">Q</dt><dd class="kb">Put your Irn-Bru down. Grandpa can&rsquo;t resist it, and it stuns him for 5 seconds</dd>
+        <dt class="kb">Shift</dt><dd class="kb">Tiptoe, so he can&rsquo;t hear you</dd>
+        <dt class="tc">Left side</dt><dd class="tc">Drag to run</dd>
+        <dt class="tc">Right side</dt><dd class="tc">Drag to look</dd>
+        <dt class="tc">Put down</dt><dd class="tc">Leaves your Irn-Bru, which stuns Grandpa for 5 seconds</dd>
+      </dl>
+      <p id="bests"></p>
+    </div>
+  </div>
+</main>
+
+<div id="hud" hidden>
+  <div id="dread"></div>
+  <div id="keys" role="img" aria-label="0 of 3 keys"></div>
+  <div id="clock"><b id="now" role="timer" aria-label="Speedrun timer">0:00.00</b><span id="pb"></span><ol id="splits"></ol></div>
+  <div id="toast" role="status"></div>
+  <div id="stun" hidden><span id="stuns"></span><i><span id="stunbar"></span></i></div>
+  <div id="ring"></div><div id="dot"></div><div id="prompt"></div>
+  <div id="low"><div id="note" role="status"></div><div id="cap" hidden></div></div>
+  <div id="cancount"><kbd>Q</kbd><span id="cantxt">Put down</span></div>
+  <div id="btns">
+    <button class="ico mute" aria-label="Turn sound off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="w" d="M16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/><path class="x" d="M17 9.500l5 5M22 9.500l-5 5"/></svg></button>
+    <button class="ico" id="pauseb" aria-label="Pause"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
+  </div>
+  <div id="snips" hidden><svg viewBox="0 0 28 28" width="24" height="24" aria-hidden="true" fill="none" stroke-linecap="round"><path d="M9.500 18.500 21 3M18.500 18.500 7 3" stroke="#6b7a84" stroke-width="3"/><circle cx="7.500" cy="21.500" r="4" stroke="#d3222a" stroke-width="3"/><circle cx="20.500" cy="21.500" r="4" stroke="#d3222a" stroke-width="3"/></svg>Scissors</div>
+  <div id="honey" hidden><svg viewBox="0 0 24 28" width="24" height="28" aria-hidden="true"><rect x="5" y="1" width="14" height="5" rx="1.500" fill="#e0b64c"/><path d="M6 8h12l2 4v12a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V12z" fill="#f5a01a"/><rect x="4" y="14" width="16" height="7" fill="#fff6dc"/></svg>$10,000 honey</div>
+  <div id="pads"><button id="useb">Use</button><button id="canb">Put down</button></div>
+</div>
+<div id="stick"><i></i></div>
+<div id="fade"></div>
+
+<div class="sheet" id="pause" hidden><section class="card" aria-labelledby="ph"><h2 id="ph">Paused</h2><label for="sens">Look speed<input type="range" id="sens" min="0.3" max="2.5" step="0.1" value="1"></label><button class="go" id="resume">Keep going</button><button class="alt" id="quit">Give up</button><p class="credit" style="font-size:14px;line-height:1.4;margin:16px 0 0;opacity:.75">Grandpa&rsquo;s Scottish voice was made from the <a href="https://datashare.ed.ac.uk/handle/10283/3443" target="_blank" rel="noopener" style="color:inherit">VCTK Corpus</a>, University of Edinburgh (CC BY 4.0).</p></section></div>
+<div class="sheet" id="end" hidden><section class="card" aria-labelledby="endh"><h2 id="endh"></h2><p id="endp"></p><button class="go" id="again">Play again</button><button class="alt" id="menu">Change Grandpa&rsquo;s mood</button></section></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/voices.js"></script>
+<script src="js/kit.js"></script>
+<script src="js/house.js"></script>
+<script src="js/grandpa.js"></script>
+<script src="js/garden.js"></script>
+<script src="js/scissors.js"></script>
+<script src="js/special.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
