@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Grandpa!</title>
-<meta name="claude:search" content="A funny-scary 3D escape game played in first person. You are in a dark old house with 2 floors and 8 rooms, and Grandpa is after you. He is slower than you, but he can corner you, and in his raging mood he is nearly as fast as you. Search the furniture for 3 keys, unlock the front door, and put down your can of Irn-Bru to stun him for 5 seconds. Keyboard and mouse or touch. A hide and chase horror comedy, like Granny.">
+<meta name="claude:search" content="A funny-scary 3D escape game played in first person. You are in a dark old house with 2 floors and 10 rooms, and Grandpa is after you. He is slower than you, but he can corner you. Search the furniture for 3 keys, unlock the front door, and put down your can of Irn-Bru to stun him for 5 seconds. Mouse or touch. A hide and chase comedy, like Granny. Endings with bees and with a unicorn in a locked greenhouse, a secret saloon and a secret lab. Draw Grandpa a picture. Speedrunner mode has points, times to beat and a mini Grandpa coach. Special settings make him faster, scarier or smash walls.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Grandpa wants to get you. Find 3 keys and escape his dark old house. A funny-scary first-person game by Milo.">
 <meta property="og:title" content="Grandpa!">
@@ -31,7 +31,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 
 #title{position:fixed;inset:0;overflow:auto;touch-action:pan-y;display:flex;flex-direction:column;justify-content:space-between;gap:14px;padding:clamp(20px,5vh,52px) clamp(18px,5vw,64px);background:linear-gradient(90deg,rgba(6,10,20,.82),rgba(6,10,20,0) 62%)}
 #title h1{font-size:clamp(58px,11vw,124px);color:var(--orange);text-shadow:0 .045em 0 var(--blue);margin-top:.16em;transform:rotate(-3deg);transform-origin:left}
-#title p{margin:14px 0 0;max-width:30ch;font-size:clamp(17px,2vw,20px);text-shadow:0 1px 6px #000}
+#title p{margin:14px 0 0;max-width:min(42ch,400px);font-size:clamp(17px,2vw,20px);text-shadow:0 1px 6px #000}
 #title>div{flex:none}
 #start,#load{width:min(400px,100%)}
 fieldset{border:0;margin:0 0 14px;padding:0;display:flex;gap:6px}
@@ -43,8 +43,9 @@ fieldset input:checked+span{background:var(--cream);color:var(--night)}
 fieldset input:disabled+span{color:rgba(255,243,220,.62);background:rgba(255,243,220,.07);cursor:default}#m4+span{display:flex;align-items:center;justify-content:center;gap:4px}#m4:enabled+span svg{display:none}#moods span{font-size:16px}
 .done span::after{content:"\2713";position:absolute;right:6px;top:2px;font-size:13px;line-height:1.2;color:#7fe08a}.done input:checked+span::after{color:#1c7a35}
 #title #lock{margin:-4px 0 12px;font-size:15px;line-height:1.3;max-width:none}
-fieldset:disabled{opacity:.4}fieldset:disabled *{cursor:default}#special span{font-size:16px;line-height:1.1;text-align:center}
+#special span{font-size:15px;line-height:1.1;text-align:center}
 fieldset input:focus-visible+span{outline:3px solid var(--cream);outline-offset:3px}
+#gorow{display:flex;gap:10px}#gorow .go{flex:1.5}#random{flex:1;display:flex;align-items:center;justify-content:center;gap:9px;border-radius:14px;background:var(--cream);color:var(--night);font-weight:700;font-size:20px;box-shadow:0 5px 0 #b3a382}#random:active{transform:translateY(3px);box-shadow:0 2px 0 #b3a382}#random svg{transition:transform .45s cubic-bezier(.2,.9,.3,1.2)}.night #random{background:#e8dcc4;box-shadow:0 5px 0 #4a0508}
 .go{display:block;width:100%;min-height:58px;border-radius:14px;background:var(--orange);color:#1b0c00;font-weight:700;font-size:22px;box-shadow:0 5px 0 #a34600}
 .go:active{transform:translateY(4px);box-shadow:0 1px 0 #a34600}
 #bests{min-height:1.4em;margin:12px 0 0!important}
@@ -87,7 +88,7 @@ fieldset input:focus-visible+span{outline:3px solid var(--cream);outline-offset:
 #cancount.on{opacity:1}
 kbd{font:700 15px/1 Gabarito,sans-serif;display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 8px;border-radius:7px;background:var(--cream);color:var(--night);text-shadow:none}
 .touch #cancount{display:none}
-#honey,#snips{position:absolute;right:14px;top:70px;display:flex;align-items:center;gap:7px;padding:5px 12px 5px 9px;border-radius:12px;background:var(--cream);color:var(--night);font-weight:700}#honey[hidden],#snips[hidden]{display:none}
+#bag{position:absolute;right:14px;top:70px;display:grid;gap:6px;justify-items:end}#bag>div{display:flex;align-items:center;gap:7px;padding:5px 12px 5px 9px;border-radius:12px;background:var(--cream);color:var(--night);font-weight:700}#bag>[hidden]{display:none}#bag svg{width:24px;height:24px}
 #hud.fly>:not(#clock):not(#low){display:none}
 #pads{display:none;pointer-events:auto}
 .touch #pads{display:block}
@@ -111,9 +112,39 @@ kbd{font:700 15px/1 Gabarito,sans-serif;display:inline-grid;place-items:center;m
 @media(max-height:460px){.card{padding:14px 24px 16px}.card h2{font-size:34px}.card label{margin:8px 0 12px}.card .credit{margin:10px auto 0!important;max-width:none}}
 input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--orange)}
 .alt{display:block;width:100%;min-height:48px;margin-top:14px;border-radius:12px;background:rgba(255,243,220,.16);font-weight:700;font-size:18px}
-@media(max-width:600px){#honey,#snips{right:auto;left:14px;top:156px}#title{background:linear-gradient(180deg,rgba(6,10,20,.8),rgba(6,10,20,0) 38%,rgba(6,10,20,0) 48%,rgba(6,10,20,.92) 74%)}#toast{top:66px}#stun{top:106px}#clock{left:50%;top:14px;transform:translateX(-50%);text-align:center;font-size:12px}#clock b{font-size:22px}#splits li:not(:last-child),#clock:has(li) span{display:none}#cap{font-size:16px}#how{margin-top:12px}}
+@media(max-width:600px){#bag{right:auto;left:14px;top:156px;justify-items:start}#title{background:linear-gradient(180deg,rgba(6,10,20,.8),rgba(6,10,20,0) 38%,rgba(6,10,20,0) 48%,rgba(6,10,20,.92) 74%)}#toast{top:66px}#stun{top:106px}#clock{left:50%;top:14px;transform:translateX(-50%);text-align:center;font-size:12px}#clock b{font-size:22px}#splits li:not(:last-child),#clock:has(li) span{display:none}#cap{font-size:16px}#how{margin-top:12px}}
 @media(max-height:560px){#title h1{font-size:56px}#title p{margin-top:8px}#how{display:none}#bests{display:none}.touch #low{bottom:20px;padding:0 220px 0 150px}}
-@media(max-height:480px){#title{padding-top:12px;padding-bottom:12px;gap:8px}#title h1{font-size:46px}#title p{font-size:16px;margin-top:6px;max-width:44ch}legend{padding-bottom:3px}fieldset{margin-bottom:8px}fieldset span{height:36px}.go{min-height:42px}#title h1{font-size:38px}#title #lock{margin:-3px 0 6px;font-size:13px}}
+@media(max-height:480px){#bag{gap:3px}.touch #bag{display:grid;grid-auto-flow:column;grid-template-rows:repeat(5,auto);direction:rtl;justify-items:start}.touch #bag>div{direction:ltr}#bag>div{padding:1px 9px 1px 6px;gap:5px;font-size:14px;line-height:1.5;border-radius:9px}#bag svg{width:18px;height:18px}#title{padding-top:12px;padding-bottom:12px;gap:8px}#title h1{font-size:46px}#title p{font-size:16px;margin-top:6px;max-width:min(76ch,92vw)}legend{padding-bottom:3px}fieldset{margin-bottom:8px}fieldset span{height:36px}.go{min-height:42px}#title h1{font-size:38px}#title #lock{margin:-3px 0 6px;font-size:13px}}
+#sprint{position:absolute;z-index:1;top:max(14px,env(safe-area-inset-top,0px));right:max(14px,env(safe-area-inset-right,0px));display:flex;align-items:center;gap:8px;min-height:46px;padding:0 16px 0 12px;border-radius:12px;background:rgba(10,18,32,.78);font-weight:700;font-size:18px}#sprint svg{width:25px;height:25px}#sprint[aria-pressed=true]{background:var(--orange);color:#1b0c00}
+body:not(.sprint) .sp{display:none!important}
+#redoK{position:absolute;left:16px;bottom:54px;display:flex;align-items:center;gap:8px;font-weight:700;text-shadow:0 1px 5px #000}.touch #redoK,body:not(.touch) #redo{display:none}
+#score{display:block;margin-top:8px;font-size:14px}#score b{display:inline;font-size:24px}#score em{font-style:normal;font-size:20px;color:#ffb35c;margin-left:4px}#score i{display:block;width:112px;height:5px;margin:2px 0 4px;border-radius:3px;background:rgba(255,243,220,.2);overflow:hidden}#combo{display:block!important;height:100%;background:#ffb35c;transform-origin:left;transform:scaleX(0)}
+#goal{display:block}#goal.late{color:#ffb089}
+#pops{position:absolute;left:0;right:0;top:max(106px,calc(50% - 128px));margin:0;padding:0 16px;list-style:none;display:grid;justify-items:center;gap:2px;font-weight:700;font-size:20px;line-height:1.2;text-align:center;text-shadow:0 2px 0 #1b0c00,0 0 8px #000}#pops li{animation:pop .22s cubic-bezier(.2,1.6,.4,1);transition:opacity .28s}#pops li.off{opacity:0}#pops li:not(:last-child){font-size:16px}#pops b{color:#ffc24d}#pops em{font-style:normal;color:#ff9a3c}
+@keyframes pop{from{transform:scale(.5)}}
+#coach{position:fixed;right:max(8px,env(safe-area-inset-right,0px));bottom:0;width:150px;pointer-events:none}#wee{display:block;width:150px;height:188px}
+#say{position:absolute;right:16px;bottom:184px;width:max-content;max-width:236px;padding:9px 15px;border-radius:16px;background:var(--cream);color:var(--night);font-weight:700;line-height:1.25;opacity:0;transform:translateY(8px) scale(.94);transform-origin:80% 100%;transition:opacity .16s,transform .16s}#coach.on #say{opacity:1;transform:none}
+#say::after{content:"";position:absolute;right:44px;bottom:-11px;border:solid transparent;border-width:12px 9px 0;border-top-color:var(--cream)}
+#breakdown{margin:0 0 14px;text-align:left;font-size:16px}#total{display:block;text-align:center;font-size:30px;line-height:1.1;color:#ffc24d}#breakdown p{margin:2px 0 10px;max-width:none;font-size:16px;text-align:center}#breakdown #tipline{margin:9px 0 0;line-height:1.3;text-align:left}#times{list-style:none;margin:0;padding:0;font-variant-numeric:tabular-nums}#times li{display:grid;grid-template-columns:1fr auto 54px;gap:8px;padding:3px 0;border-top:1px solid rgba(255,243,220,.2)}#times em{font-style:normal;text-align:right}#times .up{color:#8fe89a}#times .down{color:#ffb089}
+.run .card{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;padding:20px 24px 22px}.run .card>*{grid-column:1/-1}.run .card h2{font-size:clamp(34px,8vw,42px)}.run .card>p{margin:8px auto 10px;max-width:none;font-size:17px;line-height:1.3}.run .alt{margin-top:12px;min-height:46px;font-size:16px;line-height:1.15;padding:4px 8px}.run #same{min-height:52px;font-size:20px}.run #again{grid-column:1}.run #menu{grid-column:2}
+#draw:focus{outline:0}#draw{position:fixed;inset:0;display:grid;align-content:center;justify-items:center;gap:14px;padding:14px max(16px,env(safe-area-inset-right,0px)) 14px max(16px,env(safe-area-inset-left,0px));overflow:auto;background:#5a2a14 repeating-linear-gradient(90deg,rgba(0,0,0,.2) 0 2px,transparent 2px 132px)}
+#draw h2{font-size:clamp(25px,4.4vw,38px);text-align:center;text-shadow:0 2px 0 #2a1006}
+#sheet{display:block;width:min(100%,900px,calc((100vh - 278px)*4/3));aspect-ratio:4/3;background:#fbf8ee;box-shadow:0 8px 0 rgba(0,0,0,.3);cursor:crosshair;touch-action:none}
+#tray{display:grid;gap:12px;width:min(100%,640px)}
+#crayons{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+#crayons button{height:54px;display:grid;justify-items:center;align-items:end;border-radius:10px}
+#crayons i{display:block;width:min(24px,72%);height:42px;background:linear-gradient(90deg,rgba(255,255,255,.3),transparent 40%,rgba(0,0,0,.28)),linear-gradient(transparent 17px,rgba(0,0,0,.38) 17px 20px,transparent 20px 34px,rgba(0,0,0,.38) 34px 37px,transparent 37px),var(--c);clip-path:polygon(38% 0,62% 0,88% 11px,100% 11px,100% 100%,0 100%,0 11px,12% 11px);transition:height .12s}
+#crayons [aria-pressed=true]{background:rgba(255,243,220,.26)}#crayons [aria-pressed=true] i{height:51px}
+#dtools{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#dtools button{height:44px;border-radius:10px;background:rgba(255,243,220,.17);font-weight:700}#dtools [aria-pressed=true]{background:var(--cream);color:var(--night)}
+#draw button:disabled{opacity:.45;cursor:default}
+#dgo{display:grid;grid-template-columns:1.7fr 1fr;gap:10px}#dgo .go{min-height:52px}#dback{border-radius:14px;background:rgba(10,18,32,.55);font-weight:700}
+@media(max-height:520px) and (min-width:560px){#draw{grid-template-columns:auto minmax(220px,270px);align-items:center;justify-content:center;gap:18px}#draw h2{display:none}#sheet{width:min(calc(100vw - 290px),calc((100vh - 28px)*4/3))}#crayons{grid-template-columns:repeat(4,minmax(0,1fr))}#tray{gap:9px}#crayons button{height:52px}#dtools button{font-size:15px}#dgo{grid-template-columns:1fr;gap:9px}#dgo .go{min-height:46px;font-size:19px}#dback{min-height:40px}}
+@media(max-width:480px){#dtools button,#dback{font-size:15px;line-height:1.15}#dgo .go{font-size:20px}}
+@media(max-width:600px){#title{padding-top:70px}#coach{top:66px;bottom:auto;width:92px}#wee{width:92px;height:115px}#say{right:2px;bottom:auto;top:120px;max-width:206px;font-size:15px;padding:7px 12px;transform-origin:80% 0}#say::after{right:34px;bottom:auto;top:-10px;border-width:0 8px 11px;border-color:transparent transparent var(--cream)}#coach.byend #say,#title:not([hidden])~#coach #say{right:96px;top:26px}#coach.byend #say::after,#title:not([hidden])~#coach #say::after{right:-10px;top:12px;border-width:8px 0 8px 11px;border-color:transparent transparent transparent var(--cream)}
+.sprint #title>div:first-of-type p{visibility:hidden}#title:not([hidden])~#coach{top:132px}#title:not([hidden])~#coach #say{top:14px;max-width:250px}
+.sprint #clock{left:16px;top:62px;transform:none;text-align:left}.sprint #clock #pb,.sprint #clock #goal{display:block!important}.sprint #bag{top:214px}.sprint #toast{top:250px}}
+@media(max-height:480px){#coach{width:92px}#wee{width:92px;height:115px}#say{bottom:112px;font-size:15px;padding:7px 12px;max-width:204px}#score{margin-top:3px}#score b{font-size:20px}.sprint #splits li:not(:last-child),#pops li:nth-last-child(n+3){display:none}.touch #coach:not(.byend){right:auto;left:8px}.touch #coach:not(.byend) #say{right:auto;left:4px}.touch #coach:not(.byend) #say::after{right:auto;left:32px}#title:not([hidden])~#coach{left:auto!important;right:8px!important}#title:not([hidden])~#coach #say{left:auto!important;right:6px!important}#title:not([hidden])~#coach #say::after{left:auto!important;right:30px!important}
+.run .card{width:min(620px,calc(100% - 200px));margin-right:200px;padding:12px 20px 14px;grid-template-columns:1fr 1fr;gap:0 20px}.run .card h2{font-size:30px}.run .card>p{margin:3px auto 8px;font-size:15px;line-height:1.25}.run #breakdown{grid-column:1;grid-row:3/7;margin:0;font-size:15px}.run #total{font-size:22px}.run #breakdown p{font-size:14px;margin-bottom:5px}.run #times li{padding:1px 0}.run #breakdown #tipline{margin-top:6px;line-height:1.25}.run #same,.run #again,.run #menu{grid-column:2}.run #same{align-self:start;min-height:46px;font-size:18px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -123,9 +154,10 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--orange)}
 <div id="gloom"></div>
 
 <main id="title">
+  <button id="sprint" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="14" r="7.800"/><path d="M12 14l3-3.500M9.500 2.500h5M12 2.500v3.500M18.500 6.500l1.500 1.500"/></svg><span>Speedrunner <span id="sprinton" aria-hidden="true">off</span></span></button>
   <div>
     <h1>Grandpa!</h1>
-    <p>Grandpa wants to kill you. <span id="pace">He&rsquo;s slow, but he can corner you.</span> Find 3 keys and get out of the house.</p>
+    <p>Grandpa wants to kill you. <span id="pace" aria-live="polite">He&rsquo;s slow, but he can corner you.</span> Find 3 keys and get out of the house.</p>
   </div>
   <div>
     <div id="load" role="status"><b>Turning the lamps on</b><i><span id="bar"></span></i></div>
@@ -140,14 +172,19 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--orange)}
         <label><input type="checkbox" id="oly"><span>Olympic runner</span></label>
         <label><input type="checkbox" id="night"><span>Nightmare</span></label>
         <label><input type="checkbox" id="crash"><span>Crashout</span></label>
+        <label><input type="checkbox" id="bull"><span>Bulldozer</span></label>
       </fieldset>
       <p id="lock"></p>
-      <button class="go" id="play">Play</button>
+      <div id="gorow">
+        <button id="random" aria-label="Random mood and special settings"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="2.500" y="2.500" width="19" height="19" rx="4.500" fill="none" stroke="currentColor" stroke-width="2.600"/><g fill="currentColor"><circle cx="8" cy="8" r="1.900"/><circle cx="16" cy="8" r="1.900"/><circle cx="12" cy="12" r="1.900"/><circle cx="8" cy="16" r="1.900"/><circle cx="16" cy="16" r="1.900"/></g></svg>Random</button>
+        <button class="go" id="play">Play</button>
+      </div>
       <dl id="how">
         <dt class="kb">WASD</dt><dd class="kb">Run, and look with the mouse</dd>
         <dt class="kb">Hold E</dt><dd class="kb">Search, unlock, pick up, hide</dd>
         <dt class="kb">Q</dt><dd class="kb">Put your Irn-Bru down. Grandpa can&rsquo;t resist it, and it stuns him for 5 seconds</dd>
         <dt class="kb">Shift</dt><dd class="kb">Tiptoe, so he can&rsquo;t hear you</dd>
+        <dt class="kb sp">R</dt><dd class="kb sp">Start again, with everything in the same places</dd>
         <dt class="tc">Left side</dt><dd class="tc">Drag to run</dd>
         <dt class="tc">Right side</dt><dd class="tc">Drag to look</dd>
         <dt class="tc">Put down</dt><dd class="tc">Leaves your Irn-Bru, which stuns Grandpa for 5 seconds</dd>
@@ -160,25 +197,46 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--orange)}
 <div id="hud" hidden>
   <div id="dread"></div>
   <div id="keys" role="img" aria-label="0 of 3 keys"></div>
-  <div id="clock"><b id="now" role="timer" aria-label="Speedrun timer">0:00.00</b><span id="pb"></span><ol id="splits"></ol></div>
+  <div id="clock"><b id="now" role="timer" aria-label="Speedrun timer">0:00.00</b><span id="pb"></span><ol id="splits"></ol><div id="score" class="sp"><b id="pts">0</b> points<em id="mult"></em><i><span id="combo"></span></i></div><span id="goal" class="sp"></span></div>
+  <ol id="pops" class="sp"></ol>
   <div id="toast" role="status"></div>
   <div id="stun" hidden><span id="stuns"></span><i><span id="stunbar"></span></i></div>
   <div id="ring"></div><div id="dot"></div><div id="prompt"></div>
   <div id="low"><div id="note" role="status"></div><div id="cap" hidden></div></div>
+  <div id="redoK" class="sp"><kbd>R</kbd>Start again</div>
   <div id="cancount"><kbd>Q</kbd><span id="cantxt">Put down</span></div>
   <div id="btns">
+    <button class="ico sp" id="redo" aria-label="Start again, with everything in the same places"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M19.500 12a7.500 7.500 0 1 1-2.300-5.400"/><path d="M19.800 3v5h-5"/></svg></button>
     <button class="ico mute" aria-label="Turn sound off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="w" d="M16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/><path class="x" d="M17 9.500l5 5M22 9.500l-5 5"/></svg></button>
     <button class="ico" id="pauseb" aria-label="Pause"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button>
   </div>
+  <div id="bag">
+  <div id="gkey" hidden><svg viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="#1c9a45" stroke-width="3" stroke-linecap="round"><circle cx="8" cy="20" r="4.500"/><path d="M11.500 16.500 23 5M19 9l3.500 3.500M15.500 12.500l3 3"/></svg>Green key</div>
+  <div id="rkey" hidden><svg viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="#d3161d" stroke-width="3" stroke-linecap="round"><path d="M11.500 16.500 23 5M19 9l3.500 3.500M15.500 12.500l3 3"/><path d="M8 13.500l1.900 4 4.400.5-3.300 3 .9 4.400L8 23.200l-3.900 2.200.9-4.400-3.300-3 4.400-.5z" fill="#d3161d" stroke="none"/></svg>Red key</div>
+  <div id="pkey" hidden><svg viewBox="0 0 28 28" aria-hidden="true" fill="none" stroke="#e06c08" stroke-width="3" stroke-linecap="round"><path d="M11.500 16.500 23 5M19 9l3.500 3.500M15.500 12.500l3 3"/><path d="M1 19.500c2 1 3 .8 3.400.6l.8-4.500c.4-1.600 1.700-1.700 3.300-.8 1.600-.9 2.900-.8 3.300.8l.8 4.500c.4.2 1.400.4 3.400-.6-1.800 3.400-4.400 4.700-7.500 4.700S2.800 22.900 1 19.500z" fill="#e06c08" stroke="none"/></svg>Grandpa&rsquo;s key</div>
+  <div id="card" hidden><svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="6" width="24" height="16.500" rx="2.500" fill="#1f7fd0"/><rect x="2" y="9" width="24" height="3" fill="#0e1a26"/><rect x="5" y="14" width="6" height="6" rx="1" fill="#eaf6ff"/><path d="M14 16h9M14 19h5" stroke="#eaf6ff" stroke-width="1.800" stroke-linecap="round"/></svg>Keycard</div>
+  <div id="berry" hidden><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 26C7 22 3.500 15 5.500 10.500 8 6.500 20 6.500 22.500 10.500 24.500 15 21 22 14 26z" fill="#e01f2f"/><path d="M14 9 7 6.500l5-.500L14 2l2 4 5 .500z" fill="#3f9a3a" stroke="#3f9a3a" stroke-width="1.500" stroke-linejoin="round"/><g fill="#ffe08a"><circle cx="10" cy="13" r="1"/><circle cx="14.500" cy="15" r="1"/><circle cx="18.500" cy="12.500" r="1"/><circle cx="11.500" cy="18.500" r="1"/><circle cx="16.500" cy="19.500" r="1"/></g></svg>Strawberry</div>
+  <div id="carrot" hidden><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M3 25 13 8.500q5-1 6.500 6.500z" fill="#f07a1e" stroke="#f07a1e" stroke-width="2" stroke-linejoin="round"/><path d="M17.500 10.500 19 3M18 10.500l7-4.500M18.500 11l7 .500" stroke="#3a8f33" stroke-width="3" stroke-linecap="round"/><path d="m9.500 16.500 3 1.500M13 12.500l2.500 1.500" stroke="#c9560e" stroke-width="1.500" stroke-linecap="round"/></svg>Carrot</div>
   <div id="snips" hidden><svg viewBox="0 0 28 28" width="24" height="24" aria-hidden="true" fill="none" stroke-linecap="round"><path d="M9.500 18.500 21 3M18.500 18.500 7 3" stroke="#6b7a84" stroke-width="3"/><circle cx="7.500" cy="21.500" r="4" stroke="#d3222a" stroke-width="3"/><circle cx="20.500" cy="21.500" r="4" stroke="#d3222a" stroke-width="3"/></svg>Scissors</div>
   <div id="honey" hidden><svg viewBox="0 0 24 28" width="24" height="28" aria-hidden="true"><rect x="5" y="1" width="14" height="5" rx="1.500" fill="#e0b64c"/><path d="M6 8h12l2 4v12a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V12z" fill="#f5a01a"/><rect x="4" y="14" width="16" height="7" fill="#fff6dc"/></svg>$10,000 honey</div>
+  </div>
   <div id="pads"><button id="useb">Use</button><button id="canb">Put down</button></div>
 </div>
 <div id="stick"><i></i></div>
 <div id="fade"></div>
 
 <div class="sheet" id="pause" hidden><section class="card" aria-labelledby="ph"><h2 id="ph">Paused</h2><label for="sens">Look speed<input type="range" id="sens" min="0.3" max="2.5" step="0.1" value="1"></label><button class="go" id="resume">Keep going</button><button class="alt" id="quit">Give up</button><p class="credit" style="font-size:14px;line-height:1.4;margin:16px 0 0;opacity:.75">Grandpa&rsquo;s Scottish voice was made from the <a href="https://datashare.ed.ac.uk/handle/10283/3443" target="_blank" rel="noopener" style="color:inherit">VCTK Corpus</a>, University of Edinburgh (CC BY 4.0).</p></section></div>
-<div class="sheet" id="end" hidden><section class="card" aria-labelledby="endh"><h2 id="endh"></h2><p id="endp"></p><button class="go" id="again">Play again</button><button class="alt" id="menu">Change Grandpa&rsquo;s mood</button></section></div>
+<div id="draw" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="dh" hidden>
+  <h2 id="dh">Draw a picture for Grandpa</h2>
+  <canvas id="sheet" width="1024" height="768" role="img" aria-label="Your piece of paper"></canvas>
+  <div id="tray">
+    <div id="crayons" role="group" aria-label="Crayons"></div>
+    <div id="dtools"><button id="dthick" aria-pressed="false">Thick</button><button id="dundo">Undo</button><button id="dclear">Clear</button></div>
+    <div id="dgo"><button class="go" id="dshow">Show Grandpa</button><button id="dback">Put it down</button></div>
+  </div>
+</div>
+<div class="sheet" id="end" hidden><section class="card" aria-labelledby="endh"><h2 id="endh"></h2><p id="endp"></p><div id="breakdown" hidden><b id="total"></b><p id="topscore"></p><ol id="times"></ol><p id="tipline"></p></div><button class="go" id="same" hidden>Same places again</button><button class="go" id="again">Play again</button><button class="alt" id="menu">Change Grandpa&rsquo;s mood</button></section></div>
+<div id="coach" hidden><canvas id="wee" aria-hidden="true"></canvas><div id="say" role="status"></div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="js/voices.js"></script>
@@ -187,7 +245,14 @@ input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--orange)}
 <script src="js/grandpa.js"></script>
 <script src="js/garden.js"></script>
 <script src="js/scissors.js"></script>
+<script src="js/unicorn.js"></script>
+<script src="js/saloon.js"></script>
+<script src="js/bedroom.js"></script>
+<script src="js/lab.js"></script>
+<script src="js/drawing.js"></script>
 <script src="js/special.js"></script>
+<script src="js/bulldozer.js"></script>
+<script src="js/coach.js"></script>
 <script src="js/game.js"></script>
 </body>
 </html>

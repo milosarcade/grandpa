@@ -9,4 +9,4 @@ Play it at https://milosarcade.com/grandpa/
 - **Keyboard and mouse:** WASD to run, mouse to look, hold E to search/unlock/hide, Q to put down Irn-Bru, Shift to tiptoe.
 - **Touch:** drag on the left side to run (a small push tiptoes), drag on the right side to look, and use the on-screen Use and Put down buttons.
 
-Uses three.js r128 from cdnjs. Grandpa's voice was made from the VCTK Corpus, University of Edinburgh (CC BY 4.0).
+Uses three.js r128 from cdnjs. Tag `v1` is the first published version. Grandpa's voice was made from the VCTK Corpus, University of Edinburgh (CC BY 4.0).

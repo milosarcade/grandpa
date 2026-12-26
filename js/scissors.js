@@ -1,15 +1,20 @@
 // ---------- the string round the honey, and the scissors that cut it ----------
 const CUT = 2.4, STRANDS = 3;                        // seconds to cut all of it, one snip for each strand
+const SPOTLIT_AT = [4.75, 1.0, 7.05];                // the glowing stand in the lab
 // Where the scissors can turn up, one of these each game: x, height above that floor, z, which way they point, floor
 const SNIP_AT = [
   { room: 'hall', at: [-1.72, .852, .08], ry: .2, f: 0 }, { room: 'telly', at: [-3.18, .892, .4], ry: 1.2, f: 0 }, { room: 'telly', at: [-6.0, .024, 3.7], ry: 2.2, f: 0 },
   { room: 'kitchen', at: [-4.72, .786, -1.78], ry: 1.9, f: 0 }, { room: 'garage', at: [4.62, .722, 2.3], ry: .7, f: 0 }, { room: 'garage', at: [4.05, .934, -4.42], ry: 1.3, f: 0 },
   { room: 'landing', at: [.55, .026, -4.3], ry: 1.1, f: 1 }, { room: 'yours', at: [-5.75, .642, .55], ry: 2.6, f: 1 }, { room: 'bath', at: [-4.8, .02, -2.6], ry: .5, f: 1 },
-  { room: 'grandpa', at: [5.08, .77, 4.52], ry: 1.7, f: 1 }, { room: 'grandpa', at: [5.75, .706, .45], ry: 2.3, f: 1 }, { room: 'garden', at: [3.2, .462, -5.5], ry: 1.4, f: 0 }, { room: 'garden', at: [-2.9, .02, -12.3 + BACK], ry: .4, f: 0 },
+  { room: 'grandpa', at: [5.08, .77, 4.52], ry: 1.7, f: 1 }, { room: 'grandpa', at: [5.75, .706, .45], ry: 2.3, f: 1 }, { room: 'garden', at: [3.7, .462, -10.5], ry: 1.4, f: 0 }, { room: 'garden', at: [-2.9, .02, -12.3 + BACK], ry: .4, f: 0 },
   { room: 'dining', at: [.36, .787, -7.5], ry: .3, f: 0 }, { room: 'war', at: [1.42, .468, -7.4], ry: 1.2, f: 1 },
+  // in the locked saloon: on the bar, the poker table, the corner barrel, the piano stool and the floor behind the bar. h: a smaller glow, for small places. Only used for the 2 things that are always in there
+  ...[[4.35, 1.064, -8.46, .6], [4.96, .79, -6.4, 2.1], [7.04, .912, -9.52, 1.0, .72], [2.86, .499, -6.2, .4, .42], [5.9, .026, -9.2, 1.7]].map(([x, y, z, ry, h]) => ({ room: 'saloon', at: [x, y, z], ry, f: 0, h })),
   // by each of the 6 places in the greenhouse. w: these come up less often, so all 6 together count as two places
   ...[[-5.06, .868, -7.62, .5], [-4.74, .022, -9.1, 2.3], [-4.7, .022, -6.9, .9], [-2.76, .798, -7.86, 1.8], [-3.0, .022, -9.2, 2.7], [-2.98, .022, -6.9, 1.3]].map(([x, y, z, ry]) => ({ room: 'greenhouse', at: [x, y, z], ry, f: 0, w: 1 / 3 })),
-];
+  // in the secret lab. On the stand: only for the one thing that is always there. Then by the bench drawer and on the filing cabinet: these come up half as often
+  { room: 'lab', at: [SPOTLIT_AT[0], SPOTLIT_AT[1], SPOTLIT_AT[2]], ry: 0, f: 0, h: .7, stand: 1 }, { room: 'lab', at: [3.4, .927, 8.56], ry: 1.1, f: 0, w: .5 }, { room: 'lab', at: [7.08, 1.124, 5.5], ry: .8, f: 0, h: .7, w: .5 },
+], STAND = SNIP_AT.findIndex(p => p.stand);
 const snipLight = ownLight(), snips = { strands: [] }; let snipT = 0;
 function makeScissors(own) {      // two halves that turn on a screw. The blades point to -z
   const g = new T.Group(), mat = dynMat({ roughness: .28, metalness: .35, emissive: col('#ffffff'), emissiveIntensity: .05 }, own); g.halves = [];
@@ -38,9 +43,9 @@ function buildScissors(scene) {
   snips.hand = handCan.clone(); snips.hand.remove(snips.hand.children[snips.hand.children.length - 1]); const s = snips.held = makeScissors(handLight); s.position.set(.0, .034, -.118); s.rotation.set(.42, -.16, .5); s.scale.setScalar(1.3); snips.hand.add(s); hands.add(snips.hand); snips.hand.visible = false;
 }
 function hideScissors() {         // a new game: tie the string again and put the scissors somewhere new
-  let i; do i = Math.random() * SNIP_AT.length | 0; while (i === snips.last || Math.random() > (SNIP_AT[i].w || 1)); snips.last = i; putScissors(i); me.snips = false; me.showS = 0; G.cut = 0;
+  let i = STAND; if (G.prize !== 'snips') do i = Math.random() * SNIP_AT.length | 0; while (i === snips.last || SNIP_AT[i].stand || (SNIP_AT[i].room === 'saloon') !== G.stock.includes('snips') || Math.random() > (SNIP_AT[i].w || 1)); snips.last = i; putScissors(i); me.snips = false; me.showS = 0; G.cut = 0;
 }
-function putScissors(i) { const p = SNIP_AT[i]; snips.at = p; snips.x = p.at[0]; snips.y = p.f * UP + p.at[1]; snips.z = p.at[2]; snips.lie.position.set(snips.x, snips.y + .006, snips.z); snips.lie.rotation.y = p.ry; lightUp(snipLight, snips.x, snips.y + .25, snips.z, 9); }
+function putScissors(i) { const p = SNIP_AT[i]; snips.at = p; snips.x = p.at[0]; snips.y = p.f * UP + p.at[1]; snips.z = p.at[2]; snips.lie.position.set(snips.x, snips.y + .006, snips.z); snips.lie.rotation.y = p.ry; snips.halo.scale.setScalar(p.h || 1); lightUp(snipLight, snips.x, snips.y + .25, snips.z, 9); }
 const tied = () => G.honey && G.cut < CUT;
 function snipping(a) {            // a is where the cut was, one tick ago
   const n = CUT / STRANDS; if (Math.floor(a / n) !== Math.floor(Math.min(G.cut, CUT) / n + 1e-6)) { snd.snip(); note(pick(['Snip!', 'Snip snip!']), 1); }
